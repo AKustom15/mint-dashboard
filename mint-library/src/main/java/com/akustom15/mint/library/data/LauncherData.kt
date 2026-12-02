@@ -13,6 +13,7 @@ data class LauncherInfo(
 
 object LaunchersRepository {
     val supportedLaunchers = listOf(
+        LauncherInfo("Nexus Launcher", "com.akustom15.nexuslauncher", "com.akustom15.nexuslauncher.APPLY_ICON_PACK", "com.akustom15.nexuslauncher.extra.ICON_PACK"),
         LauncherInfo("Nova Launcher", "com.teslacoilsw.launcher", "com.teslacoilsw.launcher.APPLY_ICON_THEME"),
         LauncherInfo("Action Launcher", "com.actionlauncher.playstore", "com.actionlauncher.applytheme"),
         LauncherInfo("Apex Launcher", "com.anddoes.launcher", "com.anddoes.launcher.APPLY_ICON_THEME", "com.anddoes.launcher.ICON_THEME_PACKAGE_NAME"),
@@ -30,6 +31,11 @@ object LaunchersRepository {
         LauncherInfo("Pixel Launcher", "com.google.android.apps.nexuslauncher", ""),
         LauncherInfo("OnePlus Launcher", "net.oneplus.launcher", "net.oneplus.launcher.APPLY_ICONS"),
         LauncherInfo("Hyperion Launcher", "projekt.launcher", "projekt.launcher.APPLY_ICONS"),
-        LauncherInfo("Kiss Launcher", "fr.neamar.kiss", "fr.neamar.kiss.APPLY_ICONS")
+        LauncherInfo("Kiss Launcher", "fr.neamar.kiss", "fr.neamar.kiss.APPLY_ICONS"),
+        // Win-X (Internity Labs): tres ediciones con el mismo intent. La pantalla
+        // las aplica con WinXLauncher (para recibir resultado), no con applyGeneric.
+        LauncherInfo("Win-X Launcher", WinXLauncher.PACKAGE_STANDARD, WinXLauncher.ACTION_APPLY, WinXLauncher.EXTRA_ICON_PACK_PACKAGE),
+        LauncherInfo("Win-X Launcher Ultimate", WinXLauncher.PACKAGE_ULTIMATE, WinXLauncher.ACTION_APPLY, WinXLauncher.EXTRA_ICON_PACK_PACKAGE),
+        LauncherInfo("Win-X Launcher for Foldables", WinXLauncher.PACKAGE_FOLDABLES, WinXLauncher.ACTION_APPLY, WinXLauncher.EXTRA_ICON_PACK_PACKAGE)
     )
 }

@@ -111,4 +111,10 @@
     <string name="mint_open_link">فتح</string>
     <string name="mint_close">إغلاق</string>
     <string name="mint_settings_developer">الاجتماعية / الويب</string>
+
+    <!-- Win-X Launcher -->
+    <string name="mint_winx_applied">تم تطبيق حزمة الأيقونات في Win-X Launcher</string>
+    <string name="mint_winx_manual_title">طبّق حزمة الأيقونات يدويًا</string>
+    <string name="mint_winx_manual_steps">1. افتح %1$s.\n2. انتقل إلى Start → Personalize → Icon packs.\n3. اختر %2$s وأكّد إعادة تشغيل المشغّل إذا طُلب منك ذلك.</string>
+    <string name="mint_winx_manual_ok">حسنًا</string>
 </resources>

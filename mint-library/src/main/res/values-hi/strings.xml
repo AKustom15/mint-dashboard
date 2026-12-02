@@ -166,4 +166,10 @@
     <string name="mint_open_link">खोलें</string>
     <string name="mint_close">बंद करें</string>
     <string name="mint_settings_developer">सोशल / वेब</string>
+
+    <!-- Win-X Launcher -->
+    <string name="mint_winx_applied">Win-X Launcher में आइकन पैक लागू हो गया</string>
+    <string name="mint_winx_manual_title">आइकन पैक मैन्युअल रूप से लागू करें</string>
+    <string name="mint_winx_manual_steps">1. %1$s खोलें।\n2. Start → Personalize → Icon packs पर जाएँ।\n3. %2$s चुनें और पूछे जाने पर लॉन्चर रीस्टार्ट की पुष्टि करें।</string>
+    <string name="mint_winx_manual_ok">समझ गया</string>
 </resources>

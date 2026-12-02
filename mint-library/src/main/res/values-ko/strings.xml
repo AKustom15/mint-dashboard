@@ -166,4 +166,10 @@
     <string name="mint_open_link">열기</string>
     <string name="mint_close">닫기</string>
     <string name="mint_settings_developer">소셜 / 웹</string>
+
+    <!-- Win-X Launcher -->
+    <string name="mint_winx_applied">Win-X Launcher에 아이콘 팩을 적용했습니다</string>
+    <string name="mint_winx_manual_title">아이콘 팩 수동 적용</string>
+    <string name="mint_winx_manual_steps">1. %1$s을(를) 엽니다.\n2. Start → Personalize → Icon packs(으)로 이동합니다.\n3. %2$s을(를) 선택하고, 런처 재시작을 묻는 경우 확인합니다.</string>
+    <string name="mint_winx_manual_ok">확인</string>
 </resources>

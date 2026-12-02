@@ -166,4 +166,10 @@
     <string name="mint_open_link">Buka</string>
     <string name="mint_close">Tutup</string>
     <string name="mint_settings_developer">Sosial / Web</string>
+
+    <!-- Win-X Launcher -->
+    <string name="mint_winx_applied">Paket ikon diterapkan di Win-X Launcher</string>
+    <string name="mint_winx_manual_title">Terapkan paket ikon secara manual</string>
+    <string name="mint_winx_manual_steps">1. Buka %1$s.\n2. Buka Start → Personalize → Icon packs.\n3. Pilih %2$s lalu konfirmasi mulai ulang launcher jika diminta.</string>
+    <string name="mint_winx_manual_ok">Mengerti</string>
 </resources>

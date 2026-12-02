@@ -152,4 +152,10 @@
     <string name="mint_open_link">Open</string>
     <string name="mint_close">Close</string>
     <string name="mint_settings_developer">Social / Web</string>
+
+    <!-- Win-X Launcher -->
+    <string name="mint_winx_applied">Icon pack applied in Win-X Launcher</string>
+    <string name="mint_winx_manual_title">Apply the icon pack manually</string>
+    <string name="mint_winx_manual_steps">1. Open %1$s.\n2. Go to Start → Personalize → Icon packs.\n3. Select %2$s and confirm the launcher restart if prompted.</string>
+    <string name="mint_winx_manual_ok">Got it</string>
 </resources>

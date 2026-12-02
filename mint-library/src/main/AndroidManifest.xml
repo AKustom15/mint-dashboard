@@ -18,6 +18,13 @@
         <package android:name="org.kustom.widget.pro" />
         <package android:name="org.kustom.wallpaper" />
         <package android:name="org.kustom.wallpaper.pro" />
+        <!-- Nexus Launcher (nuestro). Hoy ya se ve por su icono de ajustes (MAIN/LAUNCHER),
+             pero sin esta línea dejaría de aparecer si ese icono se quita. -->
+        <package android:name="com.akustom15.nexuslauncher" />
+        <!-- Win-X Launcher: las tres ediciones (Direct Apply, Android 11+) -->
+        <package android:name="com.InternityLabs.Launcher.WinX" />
+        <package android:name="com.InternityLabs.Launcher.WinX.Ultimate" />
+        <package android:name="com.InternityLabs.Launcher.WinX.Foldables" />
     </queries>
 
     <application>

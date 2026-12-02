@@ -163,7 +163,13 @@
     <string name="icon_request_limit">%d Anfragen</string>
     <string name="icon_request_available">Verfügbar</string>
     <string name="icon_request_used">Gebraucht</string>
-    <string name="mint_open_link">�ffnen</string>
-    <string name="mint_close">Schlie�en</string>
+    <string name="mint_open_link">Öffnen</string>
+    <string name="mint_close">Schließen</string>
     <string name="mint_settings_developer">Soziales / Web</string>
+
+    <!-- Win-X Launcher -->
+    <string name="mint_winx_applied">Icon-Pack in Win-X Launcher angewendet</string>
+    <string name="mint_winx_manual_title">Icon-Pack manuell anwenden</string>
+    <string name="mint_winx_manual_steps">1. Öffne %1$s.\n2. Gehe zu Start → Personalize → Icon packs.\n3. Wähle %2$s aus und bestätige den Neustart des Launchers, falls nötig.</string>
+    <string name="mint_winx_manual_ok">Verstanden</string>
 </resources>

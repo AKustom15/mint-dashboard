@@ -131,4 +131,10 @@
     <string name="mint_open_link">Abrir</string>
     <string name="mint_close">Cerrar</string>
     <string name="mint_settings_developer">Redes y Web</string>
+
+    <!-- Win-X Launcher -->
+    <string name="mint_winx_applied">Pack de iconos aplicado en Win-X Launcher</string>
+    <string name="mint_winx_manual_title">Aplica el pack de iconos manualmente</string>
+    <string name="mint_winx_manual_steps">1. Abre %1$s.\n2. Ve a Start → Personalize → Icon packs.\n3. Selecciona %2$s y confirma el reinicio del launcher si te lo pide.</string>
+    <string name="mint_winx_manual_ok">Entendido</string>
 </resources>

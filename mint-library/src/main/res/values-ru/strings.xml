@@ -166,4 +166,10 @@
     <string name="mint_open_link">Открыть</string>
     <string name="mint_close">Закрыть</string>
     <string name="mint_settings_developer">Социальные сети / Веб</string>
+
+    <!-- Win-X Launcher -->
+    <string name="mint_winx_applied">Пак иконок применён в Win-X Launcher</string>
+    <string name="mint_winx_manual_title">Примените пак иконок вручную</string>
+    <string name="mint_winx_manual_steps">1. Откройте %1$s.\n2. Перейдите в Start → Personalize → Icon packs.\n3. Выберите %2$s и подтвердите перезапуск лаунчера, если потребуется.</string>
+    <string name="mint_winx_manual_ok">Понятно</string>
 </resources>

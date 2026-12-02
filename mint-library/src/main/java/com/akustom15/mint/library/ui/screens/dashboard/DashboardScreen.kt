@@ -43,6 +43,11 @@ import com.akustom15.mint.library.ui.theme.LocalLiquidGlassColors
 import com.akustom15.mint.library.ui.theme.MintColors
 
 import androidx.compose.runtime.collectAsState
+import android.content.ActivityNotFoundException
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import com.akustom15.mint.library.data.WinXLauncher
 
 @Composable
 fun DashboardScreen(
@@ -67,7 +72,33 @@ fun DashboardScreen(
         showRatingDialog = MintRatingManager(context)
     }
 
-    val isAnyDialogOpen = uiState.showLauncherDialog || showRatingDialog
+    // Win-X: se lanza "for result" para saber si el usuario confirmó. Si la edición
+    // instalada no tiene Direct Apply (o el lanzamiento falla), se muestran los
+    // pasos manuales con el nombre de esa edición.
+    var winXManualLauncherName by remember { mutableStateOf<String?>(null) }
+    val winXApplyLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (WinXLauncher.wasApplied(context, result.resultCode, result.data)) {
+            Toast.makeText(context, context.getString(R.string.mint_winx_applied), Toast.LENGTH_SHORT).show()
+        }
+        // RESULT_CANCELED: la guía de Win-X pide no tocar el estado. No se avisa nada.
+    }
+    val applyToWinX: (LauncherInfo) -> Unit = { launcher ->
+        viewModel.dismissLauncherDialog()
+        val intent = WinXLauncher.buildApplyIntent(context, launcher.packageName)
+        val launched = intent != null && try {
+            winXApplyLauncher.launch(intent)
+            true
+        } catch (e: ActivityNotFoundException) {
+            false // el launcher cambió entre la comprobación y el toque
+        } catch (e: SecurityException) {
+            false
+        }
+        if (!launched) winXManualLauncherName = launcher.name
+    }
+
+    val isAnyDialogOpen = uiState.showLauncherDialog || showRatingDialog || winXManualLauncherName != null
 
     GradientBackground {
         Column(
@@ -334,7 +365,10 @@ fun DashboardScreen(
                                 uiState.installedLaunchers.forEach { launcher ->
                                     GlassButton(
                                         text = launcher.name,
-                                        onClick = { viewModel.applyToLauncher(context, launcher) },
+                                        onClick = {
+                                            if (WinXLauncher.isWinX(launcher)) applyToWinX(launcher)
+                                            else viewModel.applyToLauncher(context, launcher)
+                                        },
                                         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                                         isPrimary = false
                                     )
@@ -353,8 +387,42 @@ fun DashboardScreen(
             }
         }
 
+        // Win-X sin Direct Apply: pasos manuales (los de la guía de Internity Labs)
+        winXManualLauncherName?.let { launcherName ->
+            Dialog(onDismissRequest = { winXManualLauncherName = null }) {
+                com.akustom15.mint.library.ui.MintLocalizedContent {
+                    FrostedGlassDialogCard {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(28.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                stringResource(R.string.mint_winx_manual_title),
+                                color = liquidColors.textPrimary,
+                                fontSize = 20.sp,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(bottom = 16.dp)
+                            )
+                            Text(
+                                stringResource(R.string.mint_winx_manual_steps, launcherName, config.appName),
+                                color = liquidColors.textSecondary,
+                                lineHeight = 22.sp
+                            )
+                            Spacer(modifier = Modifier.height(12.dp))
+                            TextButton(onClick = { winXManualLauncherName = null }) {
+                                Text(stringResource(R.string.mint_winx_manual_ok), color = MintColors.Primary)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // Rating dialog — shown on qualifying launches (see MintRatingManager)
-        if (showRatingDialog && !uiState.showLauncherDialog) {
+        if (showRatingDialog && !uiState.showLauncherDialog && winXManualLauncherName == null) {
             MintRatingDialog(onDismiss = { showRatingDialog = false })
         }
     }

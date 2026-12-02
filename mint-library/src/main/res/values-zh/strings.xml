@@ -166,4 +166,10 @@
     <string name="mint_open_link">\u6253\u5f00</string>
     <string name="mint_close">\u5173\u95ed</string>
     <string name="mint_settings_developer">社交 / 网站</string>
+
+    <!-- Win-X Launcher -->
+    <string name="mint_winx_applied">图标包已在 Win-X Launcher 中应用</string>
+    <string name="mint_winx_manual_title">手动应用图标包</string>
+    <string name="mint_winx_manual_steps">1. 打开 %1$s。\n2. 前往 Start → Personalize → Icon packs。\n3. 选择 %2$s，如有提示请确认重启启动器。</string>
+    <string name="mint_winx_manual_ok">知道了</string>
 </resources>

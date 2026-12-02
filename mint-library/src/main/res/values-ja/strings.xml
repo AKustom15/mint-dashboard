@@ -166,4 +166,10 @@
     <string name="mint_open_link">開く</string>
     <string name="mint_close">閉じる</string>
     <string name="mint_settings_developer">ソーシャル / Web</string>
+
+    <!-- Win-X Launcher -->
+    <string name="mint_winx_applied">Win-X Launcher にアイコンパックを適用しました</string>
+    <string name="mint_winx_manual_title">アイコンパックを手動で適用</string>
+    <string name="mint_winx_manual_steps">1. %1$s を開きます。\n2. Start → Personalize → Icon packs に進みます。\n3. %2$s を選択し、ランチャーの再起動を求められたら確認します。</string>
+    <string name="mint_winx_manual_ok">OK</string>
 </resources>
